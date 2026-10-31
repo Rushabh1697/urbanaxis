@@ -48,9 +48,34 @@ This document tracks all changes, bug fixes, design decisions, and architectural
 
 ### 5. Tooling & Documentation
 - **Agentation Setup:** 
-  - Installed `agentation` via npm and integrated `<Agentation />` into the root layout of `App.jsx` for visual AI feedback.
+  - Installed `agentation` and integrated `<Agentation />` into `App.jsx` dynamically via `React.lazy` when `import.meta.env.DEV` is true, ensuring it is exclusively available in development and completely omitted from production builds.
 - **Brand Guidelines Deck:** 
   - Created `public/brand-guidelines.html`, a standalone interactive HTML presentation documenting the design system, typography architecture, color palette, and UX motion principles. (Moved to `public/` so Vite serves it statically without routing conflicts).
+
+### 6. Architectural Foundation & Experience Enhancements
+- **Dependency & Performance Optimization:** 
+  - Purged unused Three.js dependencies (`three`, `@react-three/fiber`, `@react-three/drei`) from `package.json`.
+  - Streamlined font imports in `index.html` by removing `Space Grotesk`.
+  - Replaced brittle external Google UserContent image in `Practice` with local high-res `/images/banglore-main.jpg`.
+- **Search & Social Discovery (SEO):** 
+  - Configured comprehensive OpenGraph, Twitter Cards, meta descriptions, and `Schema.org/ArchitecturalFirm` JSON-LD structured data in `index.html`.
+- **Unified Leadership & Methodology:** 
+  - Overhauled `src/AboutUs.jsx` to unify biographical credentials, LTADS education, technical toolkits, and UDCPR municipal liaisoning experience for Ar. Sameer Pashte and Ar. Viren Makwana alongside core studio pillars.
+- **Enriched Architectural Practice & Narrative:** 
+  - Expanded `/practice` with clear service scopes (Residential, Commercial/Institutional, UDCPR Liaisoning, Interior Architecture).
+  - Deepened `/narrative` with the three-chapter architectural manifesto on Void, Tectonic Honesty, and Sculpted Light.
+- **Interactive Modals & Compliance:** 
+  - Created `src/Modals.jsx` containing `ConsultationModal` (bespoke client inquiry builder) and `LegalModal` (Terms of Service and Privacy Policy fulfilling modern compliance). Integrated triggers into Navbar, Hero, Practice, and Footer.
+- **Homepage & Footer Fix:** 
+  - Removed `gsap-lazy` from `<footer id="contact">` which was applying `opacity: 0` via ScrollTrigger and keeping the footer invisible on the homepage.
+  - Synchronized Lenis with GSAP ScrollTrigger (`useLenis(() => ScrollTrigger.update())`) and removed CSS `scroll-behavior: smooth` which conflicted with Lenis scrolling.
+  - Added an Atelier architectural introductory section to the homepage providing smooth visual transition from the 100vh hero to the footer.
+  - Wired smooth anchor navigation to `#contact` across the Hero, Navbar, and Mobile menu.
+- **Monumental Editorial Footer Overhaul:** 
+  - Transformed the footer layout to match the editorial reference design in the studio's native dark architectural color system (`bg-surface-container-lowest` #0e0e0c, `text-on-surface` #e5e2dd, with brand-gold `secondary` accents #e9c176).
+  - Implemented bold top-row navigation (`Narrative`, `Practice`, `Atelier`) with sub-links (`About us`, `Contact`).
+  - Added studio manifesto line and uppercase `INSTAGRAM` and `LINKEDIN` links.
+  - Included the five geometric architectural tokens (circle, octagon, hexagon, square, lintel beam) in warm gold and an edge-to-edge lowercase `urbanaxis` brutalist display wordmark spanning the bottom.
 
 ---
 

@@ -21,7 +21,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Lenis manages virtual smooth scrolling */
 }
 
 .material-symbols-outlined {
