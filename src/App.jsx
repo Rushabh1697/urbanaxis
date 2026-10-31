@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import gsap from 'gsap';
@@ -9,9 +9,6 @@ import AboutUs from './AboutUs';
 import { LegalModal, ConsultationModal } from './Modals';
 import logo from './assets/logo.png';
 
-const Agentation = import.meta.env.DEV
-  ? lazy(() => import('agentation').then((m) => ({ default: m.Agentation })))
-  : null;
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -715,11 +712,6 @@ export default function App() {
       <Router>
         <AppContent />
       </Router>
-      {import.meta.env.DEV && Agentation && (
-        <Suspense fallback={null}>
-          <Agentation />
-        </Suspense>
-      )}
     </ReactLenis>
   );
 }

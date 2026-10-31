@@ -8,7 +8,6 @@ This document tracks all changes, bug fixes, design decisions, and architectural
 - **Animation/Motion:** Framer Motion, GSAP (with ScrollTrigger)
 - **Scrolling:** Lenis (Smooth Scroll)
 - **Routing:** `react-router-dom`
-- **Feedback Tool:** Agentation
 
 ---
 
@@ -47,8 +46,6 @@ This document tracks all changes, bug fixes, design decisions, and architectural
   - Rewrote the mobile menu rendering logic using `<AnimatePresence>` and `<motion.div>` variants to create a smooth, staggered "waterfall" slide-up effect for navigation links.
 
 ### 5. Tooling & Documentation
-- **Agentation Setup:** 
-  - Installed `agentation` and integrated `<Agentation />` into `App.jsx` dynamically via `React.lazy` when `import.meta.env.DEV` is true, ensuring it is exclusively available in development and completely omitted from production builds.
 - **Brand Guidelines Deck:** 
   - Created `public/brand-guidelines.html`, a standalone interactive HTML presentation documenting the design system, typography architecture, color palette, and UX motion principles. (Moved to `public/` so Vite serves it statically without routing conflicts).
 
@@ -76,6 +73,14 @@ This document tracks all changes, bug fixes, design decisions, and architectural
   - Implemented bold top-row navigation (`Narrative`, `Practice`, `Atelier`) with sub-links (`About us`, `Contact`).
   - Added studio manifesto line and uppercase `INSTAGRAM` and `LINKEDIN` links.
   - Included the five geometric architectural tokens (circle, octagon, hexagon, square, lintel beam) in warm gold and an edge-to-edge lowercase `urbanaxis` brutalist display wordmark spanning the bottom.
+
+
+### 7. Total Removal of Easter Eggs & Development Widgets
+- **Critters & Terminal Removal:**
+  - Completely purged any critter animations and terminal/console components.
+  - Removed all console buttons, hotkeys (backtick '~'), and terminal modal triggers.
+  - Uninstalled `agentation` and removed `<Agentation />` from `src/App.jsx`.
+  - The website is now completely pristine, focused purely on architectural serenity and "Quiet Intent".
 
 ---
 
