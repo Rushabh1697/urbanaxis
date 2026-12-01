@@ -6,8 +6,9 @@ This document tracks all changes, bug fixes, design decisions, and architectural
 - **Framework:** React + Vite
 - **Styling:** Tailwind CSS
 - **Animation/Motion:** Framer Motion, GSAP (with ScrollTrigger)
+- **3D:** Three.js (lazy loaded, house drawing only)
 - **Scrolling:** Lenis (Smooth Scroll)
-- **Routing:** `react-router-dom`
+- **Routing:** none, single scrolling page (see section 8)
 
 ---
 
@@ -82,12 +83,21 @@ This document tracks all changes, bug fixes, design decisions, and architectural
   - Uninstalled `agentation` and removed `<Agentation />` from `src/App.jsx`.
   - The website is now completely pristine, focused purely on architectural serenity and "Quiet Intent".
 
+### 8. Single-Page Redesign with Scroll-Drawn House
+- Replaced the four routes and left sidebar with one page: top bar, hero, six story stages, footer. Sections 3-6 above describe the earlier multi-page layout.
+- Added a 3D line drawing of a flat-roofed house (modelled from a reference sketch) that draws in as the reader scrolls: plot, foundation, structure, rooms, details, completed house.
+- Reduced motion and short landscape screens show a still picture per stage; without WebGL a poster image is shown.
+- Removed `react-router-dom` and `src/AboutUs.jsx` (content moved into the story).
+
 ---
 
 ## Known Behaviors & Notes for Next Session
-- **Routing:** All routes are strictly animated. Ensure any new `<Route>` is wrapped inside the `<AnimatedRoutes>` component to maintain transition fidelity.
+- **Single page:** There are no routes. Sections are reached by anchor; `/narrative`, `/practice` and `/about` map to anchors in `src/App.jsx`.
+- **Story and house:** Text lives in `src/story/storyContent.js`, the drawing and camera angles in `src/story/houseModel.js`. Both lists have six entries in the same order.
+- **Fallback image:** `public/images/house-poster.png` is a render of the finished model. Re-render it if the model changes.
+- **Top bar height:** 72px, set in `useScrollToSection.js`, `TopBar.jsx` and `HouseStory.jsx`.
 - **Styling Clichés:** We are strictly avoiding the "30 Web Design Choices to Avoid" (e.g., pure white backgrounds, overused startup fonts, liquid glass everywhere). Stick to the established dark `surface-container` palette and `Manrope` typography.
 - **Background Assets:** The `loadingscreen.mp4` video and `background.jpeg` are currently relied upon for the immersive feel.
 
 ---
-*Last Updated: 2026-10-01*
+*Last Updated: 2026-12-01*
